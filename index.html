@@ -151,7 +151,7 @@
 
   <div class="wrap panels">
     <div class="panel-bar" role="tablist" aria-label="Sections">
-      <button class="panel-btn active" data-panel="research" role="tab" aria-selected="true">
+      <button class="panel-btn" data-panel="research" role="tab" aria-selected="false">
         <span class="panel-title">Research</span>
         <span class="panel-sub">Projects &amp; publications</span>
       </button>
@@ -165,7 +165,7 @@
       </button>
     </div>
 
-    <section class="panel-content active" id="research">
+    <section class="panel-content" id="research">
 <p class="lead">
           My work sits at the intersection of high-performance computing and computational biology.
           <strong>Recent work has appeared at ACM KDD 2026 and in <em>Bioinformatics</em>.</strong>
@@ -303,7 +303,7 @@
   document.querySelectorAll('a[href^="#research"],a[href^="#beyond"],a[href^="#chat"]').forEach(a=>{
     a.addEventListener('click', ()=>showPanel(a.getAttribute('href').slice(1)));
   });
-  if(['research','beyond','chat'].includes(location.hash.slice(1))) showPanel(location.hash.slice(1));
+  // All panels start closed — a panel opens only when clicked.
 </script>
 </body>
 </html>
