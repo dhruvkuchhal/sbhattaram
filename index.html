@@ -1,125 +1,309 @@
 <!DOCTYPE html>
-<!-- saved from url=(0032)https://www.dhruvkuchhal.com/ -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <meta name="description" content="PhD student in the school of CSE at Georgia Tech, interested in parallel algorithms and high performance computing.">
-    <meta name="keywords" content="Computational Science and Engineering, Bioinformatics, Computational Biology, Georgia Tech, GT, Parallel Algorithms, HPC, Swethasree Bhattaram">
-    <meta name="author" content="Swethasree Bhattaram">
-    
-    <link rel="icon" href="assets/favicon.ico">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Swethasree Bhattaram — PhD student at Georgia Tech CSE. Scalable algorithms at the intersection of high-performance computing and biology.">
+<meta name="author" content="Swethasree Bhattaram">
+<link rel="icon" href="assets/favicon.ico">
+<title>Swethasree Bhattaram | Georgia Tech CSE</title>
+<style>
+  :root{
+    --navy:#003057; --gold:#b3a369; --ink:#1a2332; --muted:#5b6779;
+    --bg:#ffffff; --soft:#f6f7f9; --soft2:#eef3f7; --line:#e3e8ee;
+    --accent:#0e7c7b; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  a{color:var(--navy);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
 
-    <title>Swethasree Bhattaram | GT</title>
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{font-weight:700;font-size:18px;color:var(--ink)}
+  .brand:hover{text-decoration:none}
+  .links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+  .links a{color:var(--muted);font-weight:600}
+  .links a:hover{color:var(--navy);text-decoration:none}
+  .links a.cv{color:var(--navy);border:1.5px solid var(--navy);padding:4px 12px;border-radius:999px}
+  .links a.cv:hover{background:var(--navy);color:#fff}
 
-    <!-- Bootstrap core CSS -->
-    <link href="assets/bootstrap.min.css" rel="stylesheet">
+  /* Hero — clean intro, no badges */
+  .hero{padding:56px 0 34px;background:linear-gradient(180deg,var(--soft2),#fff)}
+  .hero-grid{display:grid;grid-template-columns:280px 1fr;gap:38px;align-items:center}
+  .hero img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;box-shadow:0 14px 34px rgba(0,48,87,.16)}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+  h1{font-size:42px;line-height:1.08;margin:0 0 10px;letter-spacing:-.02em}
+  .tagline{font-size:20px;color:var(--navy);font-weight:600;margin:0 0 14px}
+  .blurb{color:var(--muted);max-width:56ch;margin:0 0 22px}
+  .cta{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;border:1.5px solid var(--navy)}
+  .btn:hover{text-decoration:none}
+  .btn.primary{background:var(--navy);color:#fff}
+  .btn.primary:hover{background:#004a82}
+  .btn.ghost{color:var(--navy);background:transparent}
+  .btn.ghost:hover{background:var(--soft)}
 
-    <link rel="stylesheet" href="css/academicons.min.css"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">   
-    
-    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
-    <link href="assets/ie10-viewport-bug-workaround.css" rel="stylesheet">
+  /* Top-level panels — horizontal bar */
+  .panels{padding:10px 0 20px}
+  .panel-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 16px}
+  .panel-btn{cursor:pointer;text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:20px 22px;font:inherit;color:var(--ink);width:100%}
+  .panel-btn:hover{border-color:var(--navy)}
+  .panel-btn.active{background:var(--navy);color:#fff;box-shadow:0 10px 24px rgba(0,48,87,.18)}
+  .panel-btn .panel-title{font-size:24px;font-weight:800;letter-spacing:-.02em;display:block}
+  .panel-btn .panel-sub{color:var(--muted);display:block;margin-top:2px;font-size:15px}
+  .panel-btn.active .panel-sub{color:#cfe0ee}
+  .panel-content{display:none;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 10px 28px rgba(0,48,87,.08);padding:24px 26px 26px;margin:0 0 16px}
+  .panel-content.active{display:block}
+  @media (max-width:760px){ .panel-bar{grid-template-columns:1fr} }
 
-    <!-- Custom styles for this template -->
-    <link href="assets/template.css" rel="stylesheet">
-  <script data-dapp-detection="">!function(){let e=!1;function n(){if(!e){const n=document.createElement("meta");n.name="dapp-detected",document.head.appendChild(n),e=!0}}if(window.hasOwnProperty("ethereum")){if(window.__disableDappDetectionInsertion=!0,void 0===window.ethereum)return;n()}else{var t=window.ethereum;Object.defineProperty(window,"ethereum",{configurable:!0,enumerable:!1,set:function(e){window.__disableDappDetectionInsertion||n(),t=e},get:function(){if(!window.__disableDappDetectionInsertion){const e=arguments.callee;e&&e.caller&&e.caller.toString&&-1!==e.caller.toString().indexOf("getOwnPropertyNames")||n()}return t}})}}();</script></head>
+  /* Nested project cards inside Research */
+  details.card{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:6px 20px;margin:0 0 12px}
+  details.card[open]{background:#fff;box-shadow:0 8px 24px rgba(0,48,87,.07)}
+  details.card summary{cursor:pointer;list-style:none;padding:14px 0;display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+  details.card summary::-webkit-details-marker{display:none}
+  .card-title{font-weight:700;font-size:18px;line-height:1.35}
+  .card-one{color:var(--muted);font-size:15.5px;margin-top:2px}
+  .pill{flex:none;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--navy);color:#fff;margin-top:3px}
+  .pill.gold{background:var(--gold);color:#231f0e}
+  .pill.softp{background:#e6efef;color:var(--accent)}
+  .card-body{padding:0 0 16px;color:var(--muted)}
+  .card-body p{margin:0 0 10px}
+  .lead{color:var(--muted);max-width:68ch}
+  .lead strong{color:var(--navy)}
 
-  <body>
+  /* Publications — inside Research */
+  .pubs{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+  .pubs h3{font-size:21px;margin:0 0 14px}
+  .pub{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:0 0 18px}
+  .pub .t{font-weight:700}
+  .pub .auth,.pub .ven{color:var(--muted);font-size:15.5px}
+  .pub .ven{font-weight:600;color:var(--navy)}
 
-    <nav class="navbar navbar-default navbar-fixed-top">
-      <div class="container">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <a class="navbar-brand" href="#">Swethasree Bhattaram</a>
-        </div>
-        <div id="navbar" class="collapse navbar-collapse">
-          <ul class="nav navbar-nav navbar-right">
-            <!-- <li><a href="#about">About</a></li> -->
-            <!-- <li><a href="#publications">Publications</a></li> -->
-            <li><a href="swethasree_bhattaram.pdf">CV</a></li>
-            <li><a href="https://twitter.com/SwethasreeB" class="fa fa-twitter fa-lg"></a></li>
-            <li><a href="https://www.linkedin.com/in/swethabhattaram/" class="fa fa-linkedin fa-lg"></a></li>
-            
-          </ul>
-        </div><!--/.nav-collapse -->
-      </div>
+  /* Beyond Research */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .tile{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .tile .icon{font-size:26px;line-height:1}
+  .tile h3{margin:10px 0 4px;font-size:16.5px}
+  .tile p{margin:0;color:var(--muted);font-size:14.5px}
+  .races{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .race{font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy)}
+
+  /* Let's Chat */
+  .chat-box{background:var(--navy);color:#fff;border-radius:18px;padding:24px}
+  .chat-box p{color:#cfe0ee;margin:0 0 18px}
+  .chat-box .btn{border-color:#fff}
+  .chat-box .btn.primary{background:#fff;color:var(--navy)}
+  .chat-box .btn.ghost{color:#fff}
+  .chat-box .btn.ghost:hover{background:rgba(255,255,255,.12)}
+  .chat-box .mail-link{color:#fff;font-weight:600;display:block;padding:2px 0}
+  .chat-box .mail-link:hover{text-decoration:underline}
+
+  footer{padding:26px 0 40px;color:var(--muted);font-size:14px;text-align:center}
+
+  @media (max-width:760px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero img{max-width:300px}
+    h1{font-size:34px}
+    .grid{grid-template-columns:1fr}
+    .links{gap:12px}
+    details.card summary{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Swethasree Bhattaram</a>
+    <nav class="links" aria-label="Main">
+      <a href="https://www.linkedin.com/in/swethabhattaram/">LinkedIn</a>
+      <a href="https://twitter.com/SwethasreeB">X</a>
+      <a class="cv" href="swethasree_bhattaram.pdf">CV</a>
     </nav>
+  </div>
+</header>
 
-    <div class="container">
+<main id="top">
 
-      <section id="about">
-      <div class="row">
-        <div class="col-xs-3">
-          <img src="headshot.jpeg" class="img-rounded img-responsive" alt="Swetha Bhattaram">
-        </div>
-
-        <div class="col-xs-9">
-          <h3>About</h3>
-          <p>
-              I am a <b>PhD student in the <a href= "https://cse.gatech.edu">School of Computational Science and Engineering at Georgia Institute of Technology</a> (CSE), home department: Bioinformatics</b>, advised by <a href="https://faculty.cc.gatech.edu/~saluru/">Dr. Srinivas Aluru</a>. 
-          </p>
-          <p>
-            I specialize in designing and scaling computational algorithms to solve problems at the intersection of biology and high-performance computing. My work leverages parallel computing  to analyze large-scale, complex, high-dimensional single cell genomics datasets. This includes developing novel methods for integrating diverse, multi-modal data types, such as gene expression and chromatin accessibility. By creating these scalable frameworks, my research aims to uncover complex cellular relationships and provide deeper insights into biological systems. A primary focus of this work is scSAGA, a single-cell sampled Gromov-Wasserstein alignment framework I developed for the scalable and memory-efficient integration of multi-modal data. By utilizing matrix-safe joint embeddings, scSAGA ensures numerical stability during optimal transport based large-scale single cell multimodal integration.
-          </p>
-          <p>
-            I am currently interning at Oak Ridge National Lab with Dr. Ramakrishnan Kannan and Dr. Debsindhu Bhowmik, working on distributed stochastic algorithms for Optimal Transport based Single Cell data analysis. 
-          </p>
-          <p>
-           I have also worked on scalable tools for protein analysis, most notably CAHS (Context-Aware Homology Search). CAHS is a lightweight, knowledge-guided framework that augments trusted profile hidden Markov models (pHMMs), such as HMMER, with query-specific adaptation to local sequence contexts. By integrating protein language model embeddings and an intrinsic structural disorder prior, CAHS dynamically modulates gap-open and gap-extension probabilities for flexible regions while preserving strict statistical calibration and E-values. This context-aware approach expands the detection of remote homologs and accelerates end-to-end wall-clock runtimes on HPC clusters without inflating false positives.
-          </p>
-          <p>
-            Aside from my professional and academic interests, I love to pursue music as a hobby: I play the piano, cello, and pursue Indian classical singing! 
-            As a California-Bay Area native, I enjoy spending time outdoors and exploring the numerous hiking/running trails!
-          </p>
-         
-          <p>
-            Reach me at sbhattaram6@gatech.edu.
-          </p>
-        </div>
-        <div class="col-xs-9">
-          <h3>Publications</h3>
-          <p>
-             A Distributed Stochastic Optimal Transport based Algorithm for Efficient Single-Cell Data Integration<br>
-              <b> S Bhattaram, </b> J Katona, D Bhowmik, S Aluru, R Kannan <br>
-              Under Review 2026
-          </p>
-          <p>
-              <a href= "https://www.biorxiv.org/content/10.64898/2026.03.26.714573v1">scSAGA: Single-cell Sampled Gromov Wasserstein Alignment for Scalable and Memory-efficient Integration of Multi-modal Single Cell Data</a> <br>
-              <b> S Bhattaram, </b> S Chockalingam, M Aluru, S Aluru <br>
-              Bioinformatics (Accepted 2026)
-          </p>
-          <p>
-              <a href= "https://dl.acm.org/doi/10.1145/3770855.3819006">CAHS: Context Aware Homology Search</a> <br>
-              <b> S Bhattaram, </b> D Bhowmik, R Kannan <br>
-              ACM KDD 2026, AI for Sciences Track
-          </p>
-          
-     
+  <!-- Intro -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <img src="headshot.jpeg" alt="Swethasree Bhattaram holding her dog">
+      <div>
+        <p class="eyebrow">Georgia Tech · School of CSE</p>
+        <h1>Hi, I&rsquo;m Swetha.</h1>
+        <p class="tagline">I build scalable algorithms for biology &mdash; at HPC scale.</p>
+        <p class="blurb">
+          PhD student in Computational Science and Engineering at Georgia Tech, advised by
+          <a href="https://faculty.cc.gatech.edu/~saluru/">Dr. Srinivas Aluru</a>.
+          I specialize in designing and scaling computational algorithms for problems at the
+          intersection of biology and high-performance computing.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#research">Explore below</a>
         </div>
       </div>
-      </section>
-      
-     
-      <p align="center">Last updated in November 2026.</p>
-    </div><!-- /.container -->
-    
-    
+    </div>
+  </div>
 
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script src="assets/jquery.min.js"></script>
-    <script>window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>')</script>
-    <script src="assets/bootstrap.min.js"></script>
-    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
-    <script src="assets/ie10-viewport-bug-workaround.js"></script>
-  
+  <div class="wrap panels">
+    <div class="panel-bar" role="tablist" aria-label="Sections">
+      <button class="panel-btn active" data-panel="research" role="tab" aria-selected="true">
+        <span class="panel-title">Research</span>
+        <span class="panel-sub">Projects &amp; publications</span>
+      </button>
+      <button class="panel-btn" data-panel="beyond" role="tab" aria-selected="false">
+        <span class="panel-title">Beyond Research</span>
+        <span class="panel-sub">The fun side of me</span>
+      </button>
+      <button class="panel-btn" data-panel="chat" role="tab" aria-selected="false">
+        <span class="panel-title">Let&rsquo;s Chat!</span>
+        <span class="panel-sub">Get in touch</span>
+      </button>
+    </div>
 
-</body></html>
+    <section class="panel-content active" id="research">
+<p class="lead">
+          My work sits at the intersection of high-performance computing and computational biology.
+          <strong>Recent work has appeared at ACM KDD 2026 and in <em>Bioinformatics</em>.</strong>
+        </p>
+
+        <details class="card" open>
+          <summary>
+            <div>
+              <div class="card-title">scSAGA &mdash; scalable single-cell integration</div>
+              <div class="card-one">Sampled Gromov&ndash;Wasserstein alignment for multi-modal single-cell data.</div>
+            </div>
+            <span class="pill">Bioinformatics 2026</span>
+          </summary>
+          <div class="card-body">
+            <p>scSAGA integrates gene expression and chromatin accessibility in one scalable, memory-efficient framework. Its matrix-safe joint embeddings keep optimal-transport alignment numerically stable &mdash; even at large scale.</p>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>
+            <div>
+              <div class="card-title">CAHS &mdash; context-aware homology search</div>
+              <div class="card-one">Faster, more sensitive protein homology search on HPC clusters.</div>
+            </div>
+            <span class="pill gold">ACM KDD 2026</span>
+          </summary>
+          <div class="card-body">
+            <p>CAHS augments trusted profile HMMs (such as HMMER) with query-specific adaptation to local sequence context, using protein language-model embeddings and a structural-disorder prior.</p>
+            <p>It expands detection of remote homologs and speeds up end-to-end runtimes &mdash; without inflating false positives or breaking statistical calibration. Developed at Oak Ridge National Lab with Dr. Ramakrishnan Kannan and Dr. Debsindhu Bhowmik.</p>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>
+            <div>
+              <div class="card-title">Distributed Stochastic Optimal Transport</div>
+              <div class="card-one">Distributed stochastic algorithms for efficient single-cell data integration.</div>
+            </div>
+            <span class="pill softp">Under review 2026</span>
+          </summary>
+          <div class="card-body">
+            <p>A distributed stochastic algorithm that makes optimal-transport based single-cell integration efficient at scale. I did this work as part of my internship at Oak Ridge National Laboratory, in collaboration with Dr. Ramakrishnan Kannan and Dr. Debsindhu Bhowmik.</p>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>
+            <div>
+              <div class="card-title">Current Work</div>
+              <div class="card-one">From integration to downstream analysis, in one pipeline.</div>
+            </div>
+            <span class="pill softp">In progress</span>
+          </summary>
+          <div class="card-body">
+            <p>I am currently working on a scalable algorithm that carries multi-modal single-cell data from integration through downstream analysis &mdash; building gene regulatory networks from the integrated representation to connect cell-state structure with the regulatory programs behind it.</p>
+            <p>I am also exploring ways to distribute and parallelize the optimal transport algorithm for multi-modal single-cell integration, so it can scale to larger datasets.</p>
+          </div>
+        </details>
+
+        <div class="pubs">
+          <h3>Publications</h3>
+          <div class="pub">
+            <div class="t"><a href="https://dl.acm.org/doi/10.1145/3770855.3819006">CAHS: Context Aware Homology Search</a></div>
+            <div class="auth"><strong>S Bhattaram</strong>, D Bhowmik, R Kannan</div>
+            <div class="ven">ACM KDD 2026 &middot; AI for Sciences Track</div>
+          </div>
+          <div class="pub">
+            <div class="t"><a href="https://www.biorxiv.org/content/10.64898/2026.03.26.714573v1">scSAGA: Single-cell Sampled Gromov Wasserstein Alignment for Scalable and Memory-efficient Integration of Multi-modal Single Cell Data</a></div>
+            <div class="auth"><strong>S Bhattaram</strong>, S Chockalingam, M Aluru, S Aluru</div>
+            <div class="ven">Bioinformatics &middot; Accepted 2026</div>
+          </div>
+          <div class="pub">
+            <div class="t">A Distributed Stochastic Optimal Transport based Algorithm for Efficient Single-Cell Data Integration</div>
+            <div class="auth"><strong>S Bhattaram</strong>, J Katona, D Bhowmik, S Aluru, R Kannan</div>
+            <div class="ven">Under Review 2026</div>
+          </div>
+        </div>
+    </section>
+
+    <section class="panel-content" id="beyond">
+        <p class="lead">A huge dog lover &mdash; I adore little Benji.</p>
+        <div class="grid">
+          <div class="tile">
+            <div class="icon" aria-hidden="true">&#127939;</div>
+            <h3>Running</h3>
+            <p>I&rsquo;ve run the San Francisco Half Marathon and the Super Hyak Half Marathon in North Bend. Next goal: a full marathon &mdash; and, one day, an ultra marathon.</p>
+          </div>
+          <div class="tile">
+            <div class="icon" aria-hidden="true">&#9968;</div>
+            <h3>Outdoor trails</h3>
+            <p>Bay Area native, happiest outside. I love exploring hiking and running trails, at home and wherever I travel &mdash; I would love your recs on fun trails and races!</p>
+          </div>
+          <div class="tile">
+            <div class="icon" aria-hidden="true">&#127908;</div>
+            <h3>Singing</h3>
+            <p>Indian classical singing &mdash; a hobby I&rsquo;ve pursued for years.</p>
+          </div>
+          <div class="tile">
+            <div class="icon" aria-hidden="true">&#127929;</div>
+            <h3>Piano</h3>
+            <p>I play piano (and cello) &mdash; music has always been part of my life.</p>
+          </div>
+        </div>
+    </section>
+
+    <section class="panel-content" id="chat">
+<div class="chat-box">
+          <p>The best way to reach me is email &mdash; either address works. I&rsquo;m also happy to connect on LinkedIn.</p>
+          <div>
+            <a class="mail-link" href="mailto:sbhattaram6@gatech.edu">sbhattaram6@gatech.edu</a>
+            <a class="mail-link" href="mailto:swetha.bhattaram1@gmail.com">swetha.bhattaram1@gmail.com</a>
+          </div>
+        </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">Swethasree Bhattaram &middot; Georgia Institute of Technology &middot; Last updated December 2026</div>
+</footer>
+
+
+<script>
+  const btns = document.querySelectorAll('.panel-btn');
+  function showPanel(id){
+    btns.forEach(b=>{
+      const on = b.dataset.panel===id;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on);
+    });
+    document.querySelectorAll('.panel-content').forEach(s=>s.classList.toggle('active', s.id===id));
+  }
+  btns.forEach(b=>b.addEventListener('click', ()=>{ showPanel(b.dataset.panel); history.replaceState(null,'','#'+b.dataset.panel); }));
+  document.querySelectorAll('a[href^="#research"],a[href^="#beyond"],a[href^="#chat"]').forEach(a=>{
+    a.addEventListener('click', ()=>showPanel(a.getAttribute('href').slice(1)));
+  });
+  if(['research','beyond','chat'].includes(location.hash.slice(1))) showPanel(location.hash.slice(1));
+</script>
+</body>
+</html>
